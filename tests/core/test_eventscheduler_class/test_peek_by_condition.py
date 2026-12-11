@@ -64,4 +64,7 @@ def test_next_by_if_action():
     assert env.peek_by_condition(condition2) is None
 
 
-# TODO: Add more test cases...
+def test_peek_by_condition_empty_queue():
+    env = Environment()
+    assert env.peek_by_condition(lambda env, event: True) is None
+    assert env.peek_by_condition(lambda env, event: False) is None
