@@ -106,8 +106,8 @@ def test_run_until_max_time_filtered_logging(scheduler: Environment) -> None:
     scheduler.schedule(Event(time=5, context={"type": "important"}, action=action_1))
     scheduler.schedule(Event(time=10, context={"type": "normal"}, action=action_2))
 
-    log_filter = (
-        lambda event: event.context.get("type") == "important"
+    log_filter = lambda event: (
+        event.context.get("type") == "important"
     )  # Log only "important" events
     result = scheduler.run_until_max_time(max_time=15, logging=log_filter)
 
