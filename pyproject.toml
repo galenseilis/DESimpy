@@ -19,6 +19,10 @@ dev = [
     "simpy>=4.1.1",
     "ruff>=0.8.0",
 ]
+docs = [
+    "mkdocs-material>=9.7",
+    "mkdocstrings[python]>=1.0",
+]
 [build-system]
 requires = ["pdm-backend"]
 build-backend = "pdm.backend"
