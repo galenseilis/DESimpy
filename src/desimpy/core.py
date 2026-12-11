@@ -236,10 +236,11 @@ class Environment:
         self,
         condition: Callable[[Self, Event], bool],
     ) -> float | None:
-        """Return time of next event meeting condition."""
+        """Return time of next event meeting condition, or ``None`` if none matches."""
         option_next_event = self.next_event_by_condition(condition)
         if option_next_event:
             return option_next_event.time
+        return None
 
     def apply_to_all_events(self, func: Callable[[Event], Any]) -> None:
         """Apply a function to all events in schedule."""
