@@ -68,3 +68,12 @@ def test_peek_by_condition_empty_queue():
     env = Environment()
     assert env.peek_by_condition(lambda env, event: True) is None
     assert env.peek_by_condition(lambda env, event: False) is None
+
+
+def test_peek_returns_earliest_matching_event_not_heap_order():
+    env = Environment()
+    env.schedule(Event(10))
+    env.schedule(Event(1))
+    env.schedule(Event(5))
+
+    assert env.peek_by_condition(lambda env, event: event.time > 2) == 5
