@@ -104,3 +104,21 @@ def test_cancel_all_events_by_condition_duplicate_context(
         lambda _, event: event.context.get("type") == "A",
     )
     assert len(scheduler.event_queue) == 0
+
+
+def test_cancel_all_events_by_condition_preserves_heap_invariant(
+    scheduler: Environment,
+) -> None:
+    """Cancelling interior events must not break heap ordering."""
+    for t in [1, 2, 3, 10, 11, 12, 4, 13, 14]:
+        scheduler.schedule(Event(time=t))
+
+    scheduler.cancel_all_events_by_condition(lambda _s, e: e.time in {2, 3})
+
+    scheduler.schedule(Event(time=5))
+
+    times = []
+    while scheduler.event_queue:
+        times.append(scheduler.step().time)
+
+    assert times == sorted(times)

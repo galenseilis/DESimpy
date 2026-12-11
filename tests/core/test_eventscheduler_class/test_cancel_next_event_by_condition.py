@@ -249,3 +249,20 @@ def test_cancel_next_event_by_condition_with_condition_having_edge_case():
         event1.time,
         event1,
     ) not in scheduler.event_queue, "Event1 should be removed from the queue."
+
+def test_cancel_next_event_by_condition_preserves_heap_invariant():
+    """Cancelling an interior event must not break heap ordering."""
+    scheduler = Environment()
+    for t in [1, 2, 3, 10, 11, 12, 4, 13, 14]:
+        scheduler.schedule(Event(time=t))
+
+    scheduler.cancel_next_event_by_condition(lambda _s, e: e.time == 2)
+
+    # Schedule another event so the broken heap would be observable.
+    scheduler.schedule(Event(time=5))
+
+    times = []
+    while scheduler.event_queue:
+        times.append(scheduler.step().time)
+
+    assert times == sorted(times)

@@ -336,6 +336,7 @@ class Environment:
         option_event = self.next_event_by_condition(condition)
         if option_event is not None:
             self.event_queue.remove((option_event.time, option_event))
+            heapq.heapify(self.event_queue)
 
     def cancel_all_events(self) -> None:
         """Removes all events from the event schedule."""
@@ -357,6 +358,8 @@ class Environment:
                 targets.append(event)
         for event in targets:
             self.event_queue.remove((event.time, event))
+        if targets:
+            heapq.heapify(self.event_queue)
 
     def run(
         self,
