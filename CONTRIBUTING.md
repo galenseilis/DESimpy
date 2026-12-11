@@ -4,7 +4,7 @@ Thanks for taking the time to contribute.
 
 ## Development setup
 
-Requires Python 3.10+ and [uv](https://docs.astral.sh/uv/).
+Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 git clone https://github.com/galenseilis/DESimpy.git
@@ -12,11 +12,20 @@ cd DESimpy
 uv sync --extra dev
 ```
 
+To build the documentation locally, install the docs extra and build it the
+same way CI does:
+
+```bash
+uv sync --extra docs
+uv run mkdocs serve
+```
+
 ## Before opening a pull request
 
 ```bash
 uv run ruff format --check src tests
 uv run pytest
+uv run mkdocs build --strict   # if you changed docs/
 ```
 
 - Keep a pull request to one logical change.
