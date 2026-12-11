@@ -460,11 +460,23 @@ class Environment:
         method so that simulating until an event is elapsed is
         assumed as the stop condition.
         """
+        elapsed = False
+        original_run = event.run
 
-        def stop_at_target_event(scheduler: Environment) -> bool:
-            return event in scheduler.event_log
+        def wrapped_run() -> None:
+            nonlocal elapsed
+            original_run()
+            elapsed = True
 
-        return self.run(stop_at_target_event, logging)
+        event.run = wrapped_run  # type: ignore[method-assign]
+
+        def stop_at_target_event(_scheduler: Environment) -> bool:
+            return elapsed
+
+        try:
+            return self.run(stop_at_target_event, logging)
+        finally:
+            event.run = original_run  # type: ignore[method-assign]
 
     def _activate(self) -> None:
         """Set the simulation status to "active"."""
