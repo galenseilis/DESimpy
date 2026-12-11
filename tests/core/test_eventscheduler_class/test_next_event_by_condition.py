@@ -65,3 +65,15 @@ def test_next_by_if_action():
 
 
 # TODO: Add more test cases...
+
+
+def test_returns_earliest_matching_event_not_heap_order():
+    env = Environment()
+    env.schedule(Event(10))
+    env.schedule(Event(1))
+    env.schedule(Event(5))
+
+    event = env.next_event_by_condition(lambda env, event: event.time > 2)
+
+    assert event is not None
+    assert event.time == 5

@@ -213,11 +213,9 @@ class Environment:
         self,
         condition: Callable[[Self, Event], bool],
     ) -> Event | None:
-        """Return a reference to the next event that satisfies a given condition."""
-        for _, event in self.event_queue:
-            if condition(self, event):
-                return event
-        return None
+        """Return a reference to the earliest event that satisfies a given condition."""
+        matches = (event for _, event in self.event_queue if condition(self, event))
+        return min(matches, key=lambda event: event.time, default=None)
 
     def peek(self) -> float | None:
         """Get the time of the next event.
