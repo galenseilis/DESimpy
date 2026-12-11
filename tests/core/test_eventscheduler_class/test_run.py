@@ -35,8 +35,8 @@ def test_run_stops_based_on_stop_condition(scheduler: Environment) -> None:
     scheduler.schedule(Event(time=5, context={}, action=action))
     scheduler.schedule(Event(time=10, context={}, action=action))
 
-    stop: Callable[[Environment], bool] = (
-        lambda sched: sched.current_time >= 5
+    stop: Callable[[Environment], bool] = lambda sched: (
+        sched.current_time >= 5
     )  # Stop after first event
     result = scheduler.run(stop)
 
@@ -97,8 +97,8 @@ def test_run_filtered_logging(scheduler: Environment) -> None:
     scheduler.schedule(Event(time=10, context={"type": "normal"}, action=action_2))
 
     stop: Callable[[Environment], bool] = lambda sched: False  # Never stop
-    log_filter: Callable[[Event], bool] = (
-        lambda event: event.context.get("type") == "important"
+    log_filter: Callable[[Event], bool] = lambda event: (
+        event.context.get("type") == "important"
     )  # Log only "important" events
     result = scheduler.run(stop, logging=log_filter)
 
@@ -139,8 +139,8 @@ def test_run_stops_midway_due_to_stop_condition(scheduler: Environment) -> None:
     scheduler.schedule(Event(time=5, context={}, action=action_1))
     scheduler.schedule(Event(time=10, context={}, action=action_2))
 
-    stop: Callable[[Environment], bool] = (
-        lambda sched: sched.current_time >= 5
+    stop: Callable[[Environment], bool] = lambda sched: (
+        sched.current_time >= 5
     )  # Stop after processing the first event
     result = scheduler.run(stop)
 
