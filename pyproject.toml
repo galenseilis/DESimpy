@@ -3,7 +3,7 @@ name = "DESimpy"
 version = "0.48.0"
 description = "Discrete event simulation in using synchronous Python."
 authors = [
-    { name = "galenseilis", email = "galen.seilis@seilis.ca" },
+    { name = "galenseilis" },
 ]
 dependencies = [
     "myst-parser>=4.0.0"
