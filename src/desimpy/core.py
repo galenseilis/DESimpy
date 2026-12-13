@@ -170,7 +170,8 @@ class Environment:
         events that occur 'before' t=0. This may be referred to
         as "prescheduling". Sufficient care must be taken by the
         user to ensure that the desired behaviour is achieved with
-        prescheduling.
+        prescheduling. Once the simulation time has advanced, events
+        must not be scheduled earlier than the current time.
         """
         # OPTIMIZE: Validation checks that are removed when run in optimized mode.
         if __debug__:
@@ -183,6 +184,13 @@ class Environment:
             if not (event.time >= 0 or not self.status == EnvironmentStatus.ACTIVE):
                 raise ValueError(
                     f"{event.time=} must be non-negative once simulation has become active.",
+                )
+            if event.time < self.current_time and not (
+                self.status == EnvironmentStatus.INACTIVE and self.current_time == 0
+            ):
+                raise ValueError(
+                    f"{event.time=} must not be earlier than the current "
+                    f"simulation time ({self.current_time=}).",
                 )
 
         heapq.heappush(self.event_queue, (event.time, event))
@@ -334,6 +342,7 @@ class Environment:
         option_event = self.next_event_by_condition(condition)
         if option_event is not None:
             self.event_queue.remove((option_event.time, option_event))
+            heapq.heapify(self.event_queue)
 
     def cancel_all_events(self) -> None:
         """Removes all events from the event schedule."""
@@ -355,6 +364,7 @@ class Environment:
                 targets.append(event)
         for event in targets:
             self.event_queue.remove((event.time, event))
+        heapq.heapify(self.event_queue)
 
     def run(
         self,
