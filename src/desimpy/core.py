@@ -217,7 +217,7 @@ class Environment:
         matches = (event for _, event in self.event_queue if condition(self, event))
         return min(matches, key=lambda event: event.time, default=None)
 
-    def peek(self) -> float | None:
+    def peek(self) -> float:
         """Get the time of the next event.
 
         Does not distinguish between active and inactive events.
@@ -359,7 +359,7 @@ class Environment:
     def run(
         self,
         stop: Callable[[Self], bool],
-        logging: Callable[[Any], bool] | bool = True,
+        logging: Callable[[Event], bool] | bool = True,
     ) -> list[Event]:
         """Run the discrete event simulation.
 
@@ -427,7 +427,7 @@ class Environment:
     def run_until_max_time(
         self,
         max_time: float,
-        logging: Callable[[Self], bool] | bool = True,
+        logging: Callable[[Event], bool] | bool = True,
     ) -> list[Event]:
         """Simulate until a maximum time is reached.
 
@@ -450,7 +450,7 @@ class Environment:
     def run_until_given_event(
         self,
         event: Event,
-        logging: Callable[[Self], bool] | bool = True,
+        logging: Callable[[Event], bool] | bool = True,
     ) -> list[Event]:
         """Simulate until a given event has elapsed.
 
